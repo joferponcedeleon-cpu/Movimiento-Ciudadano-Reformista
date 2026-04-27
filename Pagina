@@ -1,0 +1,193 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+
+const pillars = [
+  {
+    title:'Menos Estado, Mejor Gestión',
+    icon: <div className='text-4xl'>🏛️</div>,
+    text:'Municipio ágil, austero, transparente y orientado a resultados.'
+  },
+  {
+    title:'Modernización y Tecnología',
+    icon: <div className='text-4xl'>⚙️</div>,
+    text:'Trámites digitales, datos abiertos, inteligencia para gobernar mejor.'
+  },
+  {
+    title:'Trabajo e Inversión',
+    icon: <div className='text-4xl'>💼</div>,
+    text:'Baja de impuestos, desarrollo productivo y atracción de capital.'
+  },
+  {
+    title:'Transparencia Radical',
+    icon: <div className='text-4xl'>🛡️</div>,
+    text:'Cada peso visible. Cada decisión auditable.'
+  }
+]
+
+const roadmap = [
+['2027','Ordenar el municipio'],
+['2028','Desburocratizar y digitalizar'],
+['2029','Atraer inversiones y expandir empleo'],
+['2030-31','Consolidar la ciudad modelo del norte cordobés']
+]
+
+function SectionTitle({eyebrow,title,subtitle}){
+ return (
+  <div className='max-w-3xl mx-auto text-center mb-12'>
+    <p className='uppercase tracking-[0.3em] text-sm font-semibold mb-3'>{eyebrow}</p>
+    <h2 className='text-4xl md:text-5xl font-bold mb-5'>{title}</h2>
+    <p className='text-lg opacity-80'>{subtitle}</p>
+  </div>
+ )
+}
+
+export default function App(){
+ return (
+ <div className='min-h-screen bg-white text-slate-900'>
+
+  <section className='relative overflow-hidden'>
+    <div className='absolute inset-0 bg-gradient-to-br from-slate-100 via-white to-slate-200'/>
+    <div className='relative max-w-7xl mx-auto px-6 py-24 md:py-36'>
+      <motion.div initial={{opacity:0,y:30}} animate={{opacity:1,y:0}} className='grid md:grid-cols-2 gap-12 items-center'>
+        <div>
+          <div className='inline-block rounded-full px-4 py-2 border mb-6 text-sm font-medium'>Movimiento Ciudadano Reformista</div>
+          <h1 className='text-6xl md:text-7xl font-black leading-tight mb-6'>
+            DEÁN FUNES Y QUILINO<br/>
+            <span className='opacity-70'>PUEDEN MÁS.</span>
+          </h1>
+          <p className='text-xl md:text-2xl mb-8 opacity-80'>
+            Un movimiento ciudadano para liberar energías productivas, modernizar el municipio y construir prosperidad.
+          </p>
+          <div className='flex flex-wrap gap-4'>
+            <Button className='rounded-2xl px-8 py-6 text-lg'>Sumate al Movimiento →</Button>
+            <Button variant='outline' className='rounded-2xl px-8 py-6 text-lg'>Descargar Plan 2031 ⬇</Button>
+          </div>
+        </div>
+
+        <motion.div initial={{opacity:0,scale:.95}} animate={{opacity:1,scale:1}}>
+          <Card className='rounded-[2rem] shadow-2xl border-0'>
+            <CardContent className='p-10'>
+              <div className='grid gap-6'>
+                {['30% menos gasto político','72 horas máximo para trámites','0 privilegios, 100% transparencia','Polo regional de inversión'].map((item,i)=>(
+                  <div key={i} className='flex items-center gap-4 p-5 rounded-3xl bg-slate-50'>
+                    <span className='text-2xl'>›</span>
+                    <span className='font-medium text-lg'>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </motion.div>
+      </motion.div>
+    </div>
+  </section>
+
+  <section className='py-24 px-6 max-w-7xl mx-auto'>
+    <SectionTitle
+      eyebrow='Principios'
+      title='No un partido más. Un movimiento reformista.'
+      subtitle='Ordenar. Liberar. Modernizar. Prosperar.'
+    />
+
+    <div className='grid md:grid-cols-2 lg:grid-cols-4 gap-8'>
+      {pillars.map((p,i)=>(
+        <motion.div key={i} whileHover={{y:-8}}>
+          <Card className='rounded-3xl h-full shadow-lg'>
+            <CardContent className='p-8'>
+              <div className='mb-5'>{p.icon}</div>
+              <h3 className='text-2xl font-bold mb-4'>{p.title}</h3>
+              <p className='opacity-75 leading-relaxed'>{p.text}</p>
+            </CardContent>
+          </Card>
+        </motion.div>
+      ))}
+    </div>
+  </section>
+
+  <section className='py-24 bg-slate-950 text-white px-6'>
+    <div className='max-w-7xl mx-auto'>
+      <SectionTitle
+       eyebrow='Plan 2027-2031'
+       title='Hoja de Ruta para Refundar lo Local'
+       subtitle='No administrar decadencia. Crear prosperidad.'
+      />
+
+      <div className='grid md:grid-cols-4 gap-6'>
+        {roadmap.map(([year,text],i)=>(
+          <Card key={i} className='rounded-3xl bg-slate-900 border-slate-800'>
+            <CardContent className='p-8'>
+              <div className='text-5xl font-black mb-5'>{year}</div>
+              <p className='text-lg'>{text}</p>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section className='py-24 px-6 max-w-7xl mx-auto'>
+    <SectionTitle
+      eyebrow='Propuestas Emblema'
+      title='Ideas para cambiar reglas, no solo administrar problemas'
+      subtitle='Reformas concretas, medibles y ejecutables.'
+    />
+
+    <div className='grid md:grid-cols-3 gap-8'>
+      {[
+        'Habilitá tu negocio en 24 horas',
+        'Silencio administrativo positivo',
+        'Ficha limpia municipal',
+        'Municipio en tu celular',
+        'Portal de cada peso gastado',
+        'Agencia local de inversiones'
+      ].map((item,i)=>(
+        <Card key={i} className='rounded-3xl'>
+          <CardContent className='p-8 flex items-center gap-4'>
+            <span className='text-2xl'>•</span>
+            <span className='font-semibold text-lg'>{item}</span>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  </section>
+
+  <section className='py-24 px-6'>
+    <div className='max-w-5xl mx-auto'>
+      <Card className='rounded-[2rem] shadow-2xl'>
+        <CardContent className='p-12 md:p-16 text-center'>
+          <h2 className='text-5xl font-black mb-6'>Sumate como fundador</h2>
+          <p className='text-xl opacity-75 mb-10'>
+            Esto no es una candidatura. Es una construcción.
+          </p>
+
+          <div className='grid md:grid-cols-2 gap-5 mb-8 text-left'>
+            <input className='p-5 rounded-2xl border' placeholder='Nombre'/>
+            <input className='p-5 rounded-2xl border' placeholder='WhatsApp'/>
+            <input className='p-5 rounded-2xl border' placeholder='Profesión'/>
+            <input className='p-5 rounded-2xl border' placeholder='Barrio / Localidad'/>
+          </div>
+
+          <Button className='rounded-2xl px-10 py-6 text-lg'>Quiero construir el movimiento</Button>
+        </CardContent>
+      </Card>
+    </div>
+  </section>
+
+  <footer className='border-t px-6 py-12'>
+    <div className='max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-6'>
+      <div>
+        <h3 className='font-bold text-2xl mb-2'>Movimiento Ciudadano Reformista</h3>
+        <p className='opacity-70'>Menos privilegios. Más futuro.</p>
+      </div>
+      <div className='font-medium'>
+        Inicio · Plan 2031 · Equipos · Sumate · Descargas
+      </div>
+    </div>
+  </footer>
+
+ </div>
+ )
+}
